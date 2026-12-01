@@ -265,7 +265,8 @@ These constructors help ensure objects begin in a valid initial state.
 
 The following UML diagram illustrates the three classes and their composition relationships.
 
-![CampusBite UML Class Diagram](UML/UML Class.md)
+![CampusBite UML Class Diagram](/UML)
+
 
 **Composition Relationships:**
 
