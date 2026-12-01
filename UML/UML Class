@@ -1,5 +1,6 @@
-```mermaid
+## UML Class Diagram
 
+```mermaid
 classDiagram
 
     class Customer {
