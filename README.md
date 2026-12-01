@@ -1,6 +1,7 @@
-# 🍔 CampusBite – Restaurant Order & Nutrition System
+# 🍔 CampusBite 
+## Restaurant Order & Nutrition System
 
-**CSC2510 – End-of-Semester Mega Lab 3**
+**CSC2420 [DS2] – End-of-Semester Mega [Lab 3]**
 
 **Developer:** Saranya Chotsiri  
 **Language:** C++
@@ -57,9 +58,9 @@ This project uses C++ and demonstrates the following CS2 concepts:
 
 - **Object-Oriented Programming:** Organizes the application using classes and objects.
 - **Classes and Objects:** Uses Customer, FoodItem, and Order classes.
-- **Composition (HAS-A):** The Order class contains Customer and FoodItem objects.
+- **Composition (HAS-A):** The 'Order' class contains 'Customer' and 'FoodItem' objects.
 - **Fixed-Size Arrays:** Uses `FoodItem items[10]` to store up to 10 food items.
-- **Pointers:** Demonstrates object pointers, pointer parameters, and pointer arithmetic.
+- **Pointers:** Demonstrates object pointers, pointer parameters.
 - **Constructors:** Implements default and parameterized constructors.
 - **Member Initializer Lists:** Initializes const data members during object construction.
 - **Const Data Members:** Uses a constant order ID.
@@ -75,7 +76,7 @@ This project uses C++ and demonstrates the following CS2 concepts:
 
 CampusBite contains three main classes.
 
-### Customer Class
+### 1) Customer Class
 
 Responsible for storing and managing customer information.
 
@@ -92,7 +93,7 @@ Responsible for storing and managing customer information.
 - display()
 - isEmpty()
 
-### FoodItem Class
+### 2) FoodItem Class
 
 Responsible for storing individual food item information.
 
@@ -110,7 +111,7 @@ Responsible for storing individual food item information.
 - setQuantity()
 - display()
 
-### Order Class
+### 3) Order Class
 
 Responsible for managing the customer's order and performing calculations.
 
@@ -262,8 +263,6 @@ These constructors help ensure objects begin in a valid initial state.
 
 The following UML diagram illustrates the three classes and their composition relationships.
 
-<!-- Replace this image path with your actual UML image -->
-
 ![CampusBite UML Class Diagram](UML/CampusBite_UML.png)
 
 **Composition Relationships:**
@@ -363,8 +362,6 @@ Total Order Cost: $17.98
 
 Add a screenshot of your running CampusBite application below.
 
-<!-- Save your screenshot in the project folder and update the image path -->
-
 ![CampusBite Application Screenshot](Presentation/CampusBite_Screenshot.png)
 
 ---
@@ -408,11 +405,9 @@ CampusBite/
 │   └── CampusBite_UML.png
 │
 ├── Presentation/
-│   ├── CampusBite_Screenshot.png
-│   └── CampusBite_Presentation.pptx
-│
-└── ACCA_Poster/
-    └── CampusBite_Poster.png
+    ├── CampusBite_Screenshot.png
+    └── CampusBite_Presentation.pptx
+
 ```
 
 ---
@@ -421,6 +416,4 @@ CampusBite/
 
 Through this project, I practiced applying object-oriented programming concepts to a practical application.
 
-I gained experience with:
-
-- Designing
+---
