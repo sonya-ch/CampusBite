@@ -1,26 +1,32 @@
-// Class Customer Initializa.
+// Class Customer Initialize.
+// Store Customer ID, Name,
 
 #ifndef CUSTOMER_H
 #define CUSTOMER_H
 
 #include <string>
-using namespace std;
 
 class Customer {
-private:
-    int customerID;
-    string name;
 
 public:
-    // Constructor
-    Customer(int id, string customerName);
+    Customer();
 
-    // Getters
+    Customer(int id, std::string name);
+
+    void setCustomerInfo(int id, std::string name);
+
     int getCustomerID() const;
-    string getName() const;
+    std::string getCustomerName() const;
 
-    // Display customer information
     void displayCustomerInfo() const;
+
+    
+private:
+    int customerID;
+    std::string customerName;
+
+    
 };
 
 #endif
+
