@@ -8,16 +8,6 @@
 #include "FoodItem.h"
 
 class Order {
-private:
-    int orderID;
-
-    // Composition: Order HAS-A Customer
-    Customer customer;
-
-    // Required Array
-    FoodItem items[10];
-
-    int itemCount;
 
 public:
     Order();
@@ -57,6 +47,19 @@ public:
     // Nutrition summary
     int calculateTotalCalories() const;
     void displayNutritionSummary() const;
+
+
+private:
+
+    int orderID;
+
+    // Composition: Order HAS-A Customer
+    Customer customer;
+
+    // Required Array
+    FoodItem items[10];
+
+    int itemCount;
 };
 
 #endif
