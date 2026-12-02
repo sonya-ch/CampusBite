@@ -1,9 +1,10 @@
-// Main File for Menu Driven
+// Main File for Menu Driven Program
 
 #include <iostream>
-#include <vector>
 #include <limits>
+#include <string>
 
+// Include header files for the program
 #include "Customer.h"
 #include "FoodItem.h"
 #include "Order.h"
@@ -12,89 +13,282 @@ using namespace std;
 
 int main() {
 
-    cout << "====================================" << endl;
-    cout << "       WELCOME TO CAMPUSBITE" << endl;
-    cout << "====================================" << endl;
+    // Initialize an order with a default customer
+    Order order(1001, Customer()); 
 
-    // Get customer information
-    int customerID;
-    string customerName;
+    int selection;
 
-    cout << "\nEnter Customer ID: ";
-    cin >> customerID;
+    cout << "================================================" << endl;
+    cout << "                 CAMPUSBITE" << endl;
+    cout << "       Restaurant Order & Nutrition System" << endl;
+    cout << "================================================" << endl;
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-    cout << "Enter Your Name: ";
-    getline(cin, customerName);
-
-    // Create customer
-    Customer customer(customerID, customerName);
-
-    // Create available food items
-    vector<FoodItem> menu = {
-        FoodItem(1, "Burger", 5.99),
-        FoodItem(2, "Pizza", 8.99),
-        FoodItem(3, "Sandwich", 4.50),
-        FoodItem(4, "French Fries", 2.99),
-        FoodItem(5, "Soft Drink", 1.50)
-    };
-
-    // Create order
-    Order order(1001, customer);
-
-    int choice;
-
-    // Main ordering menu
     do {
 
-        cout << "\n========== CAMPUSBITE MENU ==========" << endl;
+        cout << "\n================================================" << endl;
+        cout << "                  Main Menu" << endl;
+        cout << "================================================" << endl;
 
-        cout << "ID       Food Name           Price" << endl;
-        cout << "------------------------------------" << endl;
+        cout << "1. Enter Customer Information" << endl;
+        cout << "2. Add Food Item" << endl;
+        cout << "3. Display Complete Order" << endl;
+        cout << "4. Search for a Food Item" << endl;
+        cout << "5. Display Most Expensive Item" << endl;
+        cout << "6. Display Least Expensive Item" << endl;
+        cout << "7. Display Average Item Price" << endl;
+        cout << "8. Update Quantity" << endl;
+        cout << "9. Display Order Total" << endl;
+        cout << "10. Display Order & Nutrition Summary" << endl;
+        cout << "11. Emerging Computing / Future Technology Information" << endl;
+        cout << "0. Exit" << endl;
 
-        for (const FoodItem& item : menu) {
-            item.displayFoodItem();
-        }
+        cout << "================================================" << endl;
+        cout << "Enter selection: ";
 
-        cout << "------------------------------------" << endl;
-        cout << "0. Checkout" << endl;
-
-        cout << "\nEnter the ID of the food you want: ";
-        cin >> choice;
+        cin >> selection;
 
         if (cin.fail()) {
-            cout << "Invalid input. Please enter a number." << endl;
+            cout << "Invalid input! Please enter a number." << endl;
             cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear the invalid input from the buffer
             continue;
         }
 
-        if (choice == 0) {
-            break;
-        }
+        switch (selection) {
 
-        bool found = false;
+            // OPTION 1: Customer Information
+            case 1: {
 
-        // Search for selected food item
-        for (const FoodItem& item : menu) {
+                int id;
+                string name;
 
-            if (item.getItemID() == choice) {
+                cout << "\nEnter Customer ID: ";
+                cin >> id;
 
-                order.addItem(item);
-                found = true;
+                if (cin.fail() || id <= 0) {
+                    cout << "Invalid Customer ID!" << endl;
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    break;
+                }
+
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "Enter Customer Name: ";
+                getline(cin, name);
+
+                if (name.empty()) {
+                    cout << "Customer name cannot be empty!" << endl;
+                    break;
+                }
+
+                Customer customer(id, name);
+
+                order.setCustomer(customer);
+
+                cout << "\nCustomer information saved successfully!" << endl;
+
+                break;
+            }
+
+            // OPTION 2: Add Food Item
+            case 2: {
+
+                int id;
+                string name;
+                double price;
+                int calories;
+                int quantity;
+
+                cout << "\nEnter Food ID: ";
+                cin >> id;
+
+                cout << "Enter Food Name: ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                getline(cin, name);
+
+                cout << "Enter Food Price: ";
+                cin >> price;
+
+                cout << "Enter Calories: ";
+                cin >> calories;
+
+                cout << "Enter Quantity: ";
+                cin >> quantity;
+
+                if (cin.fail() || id <= 0 ||
+                    name.empty() || price < 0 ||
+                    calories < 0 || quantity <= 0) {
+
+                    cout << "Invalid food information!" << endl;
+
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    break;
+                }
+
+                FoodItem item(id, name, price, calories, quantity);
+
+                order.addFoodItem(item);
+
+                break;
+            }
+
+            // OPTION 3: Display Complete Order
+            case 3: {
+
+                order.displayCompleteOrder();
+
+                break;
+            }
+
+            // OPTION 4: Search Food Item
+            case 4: {
+
+                int id;
+
+                cout << "\nEnter Food ID to search: ";
+                cin >> id;
+
+                if (cin.fail()) {
+                    cout << "Invalid Food ID!" << endl;
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    break;
+                }
+
+                order.displaySearchResult(id);
+
+                break;
+            }
+
+            // OPTION 5: Most Expensive Item
+            case 5: {
+
+                order.displayMostExpensiveItem();
+
+                break;
+            }
+
+            // OPTION 6: Least Expensive Item
+            case 6: {
+
+                order.displayLeastExpensiveItem();
+
+                break;
+            }
+
+            // OPTION 7: Average Item Price
+            case 7: {
+
+                order.displayAveragePrice();
+
+                break;
+            }
+
+            // OPTION 8: Update Quantity
+            case 8: {
+
+                int id;
+                int quantity;
+
+                cout << "\nEnter Food ID: ";
+                cin >> id;
+
+                cout << "Enter New Quantity: ";
+                cin >> quantity;
+
+                if (cin.fail() || quantity < 0) {
+                    cout << "Invalid quantity!" << endl;
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    break;
+                }
+
+                if (order.updateQuantity(id, quantity)) {
+
+                    cout << "Quantity updated successfully!" << endl;
+
+                } else {
+
+                    cout << "Food item not found!" << endl;
+                }
+
+                break;
+            }
+
+            // OPTION 9: Display Order Total
+            case 9: {
+
+                order.displayOrderTotal();
+
+                break;
+            }
+
+            // OPTION 10: Order & Nutrition Summary
+            case 10: {
+
+                order.displayCompleteOrder();
+
+                order.displayNutritionSummary();
+
+                break;
+            }
+
+            // OPTION 11: Emerging Computing
+            case 11: {
+
+                cout << "\n================================================" << endl;
+                cout << "       EMERGING COMPUTING / FUTURE TECHNOLOGY" << endl;
+                cout << "================================================" << endl;
+
+                cout << "\n1. Artificial Intelligence (AI)" << endl;
+
+                cout << "AI can recommend food combinations based on "
+                     << "customer preferences and previous orders." << endl;
+
+                cout << "AI can also forecast food demand and identify "
+                     << "ordering patterns to reduce food waste." << endl;
+
+                cout << "\n2. Blockchain Technology" << endl;
+
+                cout << "Blockchain can help verify food supply-chain "
+                     << "records and transaction histories." << endl;
+
+                cout << "It can improve transparency and help customers "
+                     << "check where their food comes from." << endl;
+
+                cout << "\n3. Quantum Computing" << endl;
+
+                cout << "Quantum computing could potentially improve "
+                     << "large-scale food preparation and scheduling." << endl;
+
+                cout << "It may help optimize inventory management, "
+                     << "delivery routes, and restaurant operations." << endl;
+
+                cout << "\n================================================" << endl;
+
+                break;
+            }
+
+            // OPTION 0: Exit
+            case 0: {
+
+                cout << "\nThank you for using CampusBite!" << endl;
+                cout << "Goodbye!" << endl;
+
+                break;
+            }
+
+            default: {
+
+                cout << "\nInvalid selection! Please try again." << endl;
+
                 break;
             }
         }
 
-        if (!found) {
-            cout << "Invalid food ID. Please try again." << endl;
-        }
-
-    } while (true);
-
-    // Display final receipt
-    order.displayOrder();
+    } while (selection != 0);
 
     return 0;
 }
