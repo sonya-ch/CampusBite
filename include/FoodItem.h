@@ -1,28 +1,41 @@
 // FoodItem class initialize
+// Store foodID,foodName,price,calories,quantity
 
 #ifndef FOODITEM_H
 #define FOODITEM_H
 
 #include <string>
-using namespace std;
 
 class FoodItem {
-private:
-    int itemID;
-    string name;
-    double price;
 
 public:
-    // Constructor
-    FoodItem(int id, string itemName, double itemPrice);
+    FoodItem();
 
-    // Getters
-    int getItemID() const;
-    string getName() const;
+    FoodItem(int id, std::string name,
+             double itemPrice, int itemCalories,
+             int itemQuantity);
+
+    int getFoodID() const;
+    std::string getFoodName() const;
     double getPrice() const;
+    int getCalories() const;
+    int getQuantity() const;
 
-    // Display food information
+    void setQuantity(int qty);
+
+    double calculateSubtotal() const;
+    int calculateTotalCalories() const;
+
     void displayFoodItem() const;
+
+private:
+
+    int foodID;
+    std::string foodName;
+    double price;
+    int calories;
+    int quantity;
+
 };
 
 #endif
