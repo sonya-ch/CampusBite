@@ -13,7 +13,7 @@ using namespace std;
 
 int main() {
 
-    // Initialize an order with a default customer
+    // Create First order object named 'order' with a default customer
     Order order(1001, Customer()); 
 
     int selection;
@@ -24,7 +24,6 @@ int main() {
     cout << "================================================" << endl;
 
     do {
-
         cout << "\n================================================" << endl;
         cout << "                  Main Menu" << endl;
         cout << "================================================" << endl;
@@ -39,7 +38,7 @@ int main() {
         cout << "8. Update Quantity" << endl;
         cout << "9. Display Order Total" << endl;
         cout << "10. Display Order & Nutrition Summary" << endl;
-        cout << "11. Emerging Computing / Future Technology Information" << endl;
+        cout << "11. Emerging Computing / Future Technology" << endl;
         cout << "0. Exit" << endl;
 
         cout << "================================================" << endl;
@@ -61,7 +60,9 @@ int main() {
 
                 int id;
                 string name;
-
+                string phone;
+                
+                // Customer ID 
                 cout << "\nEnter Customer ID: ";
                 cin >> id;
 
@@ -72,8 +73,8 @@ int main() {
                     break;
                 }
 
+                // Customer Name 
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
                 cout << "Enter Customer Name: ";
                 getline(cin, name);
 
@@ -82,8 +83,19 @@ int main() {
                     break;
                 }
 
-                Customer customer(id, name);
+                // Customer Phone
+                cout << "Enter Customer Phone: ";
+                getline(cin, phone);
 
+                if (phone.empty()) {
+                    cout << "Customer phone cannot be empty!" << endl;
+                    break;
+                }
+
+                //Create a customer info
+                Customer customer(id, name, phone);
+
+                // Put customer info to order
                 order.setCustomer(customer);
 
                 cout << "\nCustomer information saved successfully!" << endl;
@@ -104,10 +116,10 @@ int main() {
                 cin >> id;
 
                 cout << "Enter Food Name: ";
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Ignore the newline character left in the buffer
                 getline(cin, name);
 
-                cout << "Enter Food Price: ";
+                cout << "Enter Food Price: $";
                 cin >> price;
 
                 cout << "Enter Calories: ";
@@ -116,6 +128,7 @@ int main() {
                 cout << "Enter Quantity: ";
                 cin >> quantity;
 
+            //cin input fail check - Negative number or empty string
                 if (cin.fail() || id <= 0 ||
                     name.empty() || price < 0 ||
                     calories < 0 || quantity <= 0) {
@@ -126,10 +139,11 @@ int main() {
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     break;
                 }
-
+         
+                // Create FoodItem object
                 FoodItem item(id, name, price, calories, quantity);
 
-                order.addFoodItem(item);
+                order.addFoodItem(item); // Put the item to order
 
                 break;
             }
@@ -239,31 +253,29 @@ int main() {
             case 11: {
 
                 cout << "\n================================================" << endl;
-                cout << "       EMERGING COMPUTING / FUTURE TECHNOLOGY" << endl;
+                cout << "     EMERGING COMPUTING / FUTURE TECHNOLOGY" << endl;
                 cout << "================================================" << endl;
 
-                cout << "\n1. Artificial Intelligence (AI)" << endl;
+                cout << "\n1. Artificial Intelligence (AI)\n" << endl;
 
-                cout << "AI can recommend food combinations based on "
+                cout << "   AI can recommend food combinations based on\n"
                      << "customer preferences and previous orders." << endl;
 
-                cout << "AI can also forecast food demand and identify "
-                     << "ordering patterns to reduce food waste." << endl;
+                cout << "AI can also forecast food demand and identify\n"
+                     << "ordering patterns to reduce food waste.\n" << endl;
 
-                cout << "\n2. Blockchain Technology" << endl;
-
-                cout << "Blockchain can help verify food supply-chain "
+                cout << "\n2. Blockchain Technology\n" << endl;
+                cout << "   Blockchain can help verify food supply-chain\n"
                      << "records and transaction histories." << endl;
 
-                cout << "It can improve transparency and help customers "
-                     << "check where their food comes from." << endl;
+                cout << "It can improve transparency and help customers\n "
+                     << "check where their food comes from.\n" << endl;
 
-                cout << "\n3. Quantum Computing" << endl;
+                cout << "\n3. Quantum Computing\n" << endl;
 
-                cout << "Quantum computing could potentially improve "
+                cout << "   Quantum computing could potentially improve\n"
                      << "large-scale food preparation and scheduling." << endl;
-
-                cout << "It may help optimize inventory management, "
+                cout << "It may help optimize inventory management,\n"
                      << "delivery routes, and restaurant operations." << endl;
 
                 cout << "\n================================================" << endl;
@@ -274,8 +286,10 @@ int main() {
             // OPTION 0: Exit
             case 0: {
 
-                cout << "\nThank you for using CampusBite!" << endl;
-                cout << "Goodbye!" << endl;
+                cout << "================================================" << endl;
+                cout << "    Thank you so much for using CAMPUSBITE!     " << endl;
+                cout << "             See you next time! Bye!     " << endl;
+                cout << "================================================" << endl;
 
                 break;
             }

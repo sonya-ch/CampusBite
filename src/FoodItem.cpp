@@ -10,6 +10,7 @@ using namespace std;
 
 // Default constructor
 FoodItem::FoodItem() {
+    // Initialize all private member variables to default values
     foodID = 0;
     foodName = "";
     price = 0.0;
@@ -21,7 +22,6 @@ FoodItem::FoodItem() {
 FoodItem::FoodItem(int id, string name,
                    double itemPrice, int itemCalories,
                    int itemQuantity) {
-
     foodID = id;
     foodName = name;
     price = itemPrice;
@@ -29,6 +29,7 @@ FoodItem::FoodItem(int id, string name,
     quantity = itemQuantity;
 }
 
+/// -------- GET -----------
 // Get food ID
 int FoodItem::getFoodID() const {
     return foodID;
@@ -54,6 +55,7 @@ int FoodItem::getQuantity() const {
     return quantity;
 }
 
+/// --------- SET -----------
 // Update quantity
 void FoodItem::setQuantity(int qty) {
     if (qty >= 0) {
@@ -74,10 +76,10 @@ int FoodItem::calculateTotalCalories() const {
 // Display food information
 void FoodItem::displayFoodItem() const {
     cout << left
-         << setw(10) << foodID
+         << setw(5) << foodID
          << setw(20) << foodName
          << setw(12) << fixed << setprecision(2) << price
-         << setw(12) << calories
-         << setw(10) << quantity
+         << setw(5) << calories
+         << setw(5) << quantity
          << endl;
 }

@@ -21,6 +21,7 @@ Order::Order(int id, Customer c) {
     itemCount = 0;
 }
 
+/// ------ Customer -------
 // Set customer
 void Order::setCustomer(Customer c) {
     customer = c;
@@ -31,10 +32,14 @@ Customer Order::getCustomer() const {
     return customer;
 }
 
+
+/// ------ FoodItem -------
+
 // Add food item
 bool Order::addFoodItem(FoodItem item) {
 
     // Check if food ID already exists
+    // if exist index = 1
     int index = searchFoodItem(item.getFoodID());
 
     if (index != -1) {
@@ -61,46 +66,53 @@ bool Order::addFoodItem(FoodItem item) {
     return true;
 }
 
-// Display complete order
+// ---------- Display complete order ----------
 void Order::displayCompleteOrder() const {
 
-    cout << "\n============================================" << endl;
-    cout << "             CAMPUSBITE ORDER" << endl;
-    cout << "============================================" << endl;
+    cout << "\n================================================" << endl;
+    cout << "                 CAMPUSBITE ORDER               " << endl;
+    cout << "================================================" << endl;
+    
+    cout << "\n               Order ID: " << orderID << endl << endl;
 
-    cout << "Order ID: " << orderID << endl;
+
+    cout << "-------------  CUSTOMER INFORMATION  -----------" << endl;
 
     customer.displayCustomerInfo();
 
-    cout << "\nOrdered Food Items" << endl;
+    cout << "\n--------------  ORDERED FOOD ITEMS  ------------" << endl;
+
+    cout << endl;
 
     cout << left
-         << setw(10) << "Food ID"
+         << setw(5) << "ID"
          << setw(20) << "Food Name"
          << setw(12) << "Price"
-         << setw(12) << "Calories"
-         << setw(10) << "Quantity"
+         << setw(5) << "Cal"
+         << setw(5) << "Qty"
          << endl;
 
-    cout << "--------------------------------------------------------------" << endl;
+    cout << "------------------------------------------------" << endl;
+
 
     for (int i = 0; i < itemCount; i++) {
         items[i].displayFoodItem();
     }
 
-    cout << "--------------------------------------------------------------" << endl;
+    cout << endl;
+    cout << "----------------  ORDERED TOTAL  --------------\n" << endl;
 
-    cout << "Order Total: $"
+    cout << "   Order Total: $"
          << fixed << setprecision(2)
          << calculateOrderTotal() << endl;
 
-    cout << "Total Calories: "
+    cout << "   Total Calories: "
          << calculateTotalCalories() << " kcal" << endl;
-
-    cout << "============================================" << endl;
+ 
+    cout << "\n================================================" << endl;
 }
 
-// Search food item
+// ---------- Search food item ----------
 int Order::searchFoodItem(int id) const {
 
     for (int i = 0; i < itemCount; i++) {
@@ -110,15 +122,15 @@ int Order::searchFoodItem(int id) const {
         }
     }
 
-    return -1;
+    return -1; // no food
 }
 
-// Display search result
+// ---------- Display search result -------
 void Order::displaySearchResult(int id) const {
 
     int index = searchFoodItem(id);
 
-    if (index != -1) {
+    if (index != -1) { // 0,1,2,3,... = have food item
 
         cout << "\nFood item found!" << endl;
 
@@ -138,9 +150,10 @@ void Order::displaySearchResult(int id) const {
     }
 }
 
-// Display most expensive item
+// ------- Display most expensive item ------
 void Order::displayMostExpensiveItem() const {
 
+    // Defualt item is 0 item
     if (itemCount == 0) {
         cout << "No food items available!" << endl;
         return;
@@ -162,7 +175,7 @@ void Order::displayMostExpensiveItem() const {
     items[maxIndex].displayFoodItem();
 }
 
-// Display least expensive item
+//--------  Display least expensive item --------
 void Order::displayLeastExpensiveItem() const {
 
     if (itemCount == 0) {
@@ -186,7 +199,7 @@ void Order::displayLeastExpensiveItem() const {
     items[minIndex].displayFoodItem();
 }
 
-// Calculate average item price
+//--------  Calculate average item price --------
 double Order::calculateAveragePrice() const {
 
     if (itemCount == 0) {
@@ -202,7 +215,7 @@ double Order::calculateAveragePrice() const {
     return total / itemCount;
 }
 
-// Display average price
+//--------  Display average price --------
 void Order::displayAveragePrice() const {
 
     if (itemCount == 0) {
@@ -215,7 +228,7 @@ void Order::displayAveragePrice() const {
          << calculateAveragePrice() << endl;
 }
 
-// Update quantity
+//--------  Update quantity --------
 bool Order::updateQuantity(int id, int newQuantity) {
 
     int index = searchFoodItem(id);
@@ -229,7 +242,7 @@ bool Order::updateQuantity(int id, int newQuantity) {
     return true;
 }
 
-// Calculate order total
+//--------  Calculate order total --------
 double Order::calculateOrderTotal() const {
 
     double total = 0.0;
@@ -241,7 +254,7 @@ double Order::calculateOrderTotal() const {
     return total;
 }
 
-// Display order total
+//--------  Display order total --------
 void Order::displayOrderTotal() const {
 
     cout << "\nOrder Total: $"
@@ -249,7 +262,7 @@ void Order::displayOrderTotal() const {
          << calculateOrderTotal() << endl;
 }
 
-// Calculate total calories
+//--------  Calculate total calories --------
 int Order::calculateTotalCalories() const {
 
     int totalCalories = 0;
@@ -261,13 +274,14 @@ int Order::calculateTotalCalories() const {
     return totalCalories;
 }
 
-// Display nutrition summary
+//--------  Display nutrition summary --------
 void Order::displayNutritionSummary() const {
 
-    cout << "\n===================================" << endl;
-    cout << "       NUTRITION SUMMARY" << endl;
-    cout << "===================================" << endl;
 
+    cout << "\n================================================" << endl;
+    cout << "                NUTRITION SUMMARY               " << endl;
+    cout << "================================================\n" << endl;
+  
     if (itemCount == 0) {
         cout << "No food items available!" << endl;
         return;
@@ -275,18 +289,15 @@ void Order::displayNutritionSummary() const {
 
     for (int i = 0; i < itemCount; i++) {
 
-        cout << items[i].getFoodName()
-             << " x " << items[i].getQuantity()
-             << " = "
-             << items[i].calculateTotalCalories()
-             << " kcal" << endl;
+        cout << "     " << items[i].getFoodName()
+             << " x "   << items[i].getQuantity()
+             << " = "   << items[i].calculateTotalCalories() << " kcal" << endl;
     }
+   
+    cout << "\n------------------------------------------------\n" << endl;
 
-    cout << "-----------------------------------" << endl;
+    cout << "     Total Calories: " << calculateTotalCalories()  << " kcal" << endl;
 
-    cout << "Total Calories: "
-         << calculateTotalCalories()
-         << " kcal" << endl;
-
-    cout << "===================================" << endl;
+    cout << "\n================================================" << endl;
+   
 }

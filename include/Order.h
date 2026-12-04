@@ -10,16 +10,20 @@
 class Order {
 
 public:
-    Order();
 
+    //Constructor Overloading (Same Name, Different Parameters)
+    Order();
     Order(int id, Customer c);
 
+
+// ---- Customer Class ----
+    Customer getCustomer() const;
     void setCustomer(Customer c);
 
-    Customer getCustomer() const;
 
+// ---- Customer Class ----
     // Add food item
-    bool addFoodItem(FoodItem item);
+    bool addFoodItem(FoodItem item);// item is called from FoodItem object
 
     // Display complete order
     void displayCompleteOrder() const;
@@ -53,13 +57,13 @@ private:
 
     int orderID;
 
-    // Composition: Order HAS-A Customer
+    // Composition: Order  HAS-A  1 Customer
     Customer customer;
 
-    // Required Array
+    // Composition: Order  HAS-A  10 FoodItems
     FoodItem items[10];
 
-    int itemCount;
+    int itemCount; // Number of food items in the order
 };
 
 #endif

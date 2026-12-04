@@ -9,20 +9,23 @@
 class FoodItem {
 
 public:
-    FoodItem();
+    FoodItem(); // Default Constructor
 
     FoodItem(int id, std::string name,
              double itemPrice, int itemCalories,
-             int itemQuantity);
+             int itemQuantity); // Parameterized Constructor
 
+    // Getters functions
     int getFoodID() const;
     std::string getFoodName() const;
     double getPrice() const;
     int getCalories() const;
     int getQuantity() const;
 
+    // Setters functions
     void setQuantity(int qty);
 
+    // Calculation functions
     double calculateSubtotal() const;
     int calculateTotalCalories() const;
 

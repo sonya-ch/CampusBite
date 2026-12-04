@@ -287,8 +287,10 @@ Open a terminal inside the CampusBite project directory.
 Compile the application using:
 
 ```bash
-g++ CampusBite.cpp CampusBiteTest.cpp -o CampusBite
+g++ -Iinclude src/*.cpp -o CampusBite
 ```
+
+- Iinclude is to search for header filed (.h) in the 'include' floder.
 
 ---
 
@@ -315,10 +317,9 @@ The CampusBite menu will appear, allowing users to select different operations.
 Example of the CampusBite application:
 
 ```text
-========================================
-              CAMPUSBITE
-========================================
-
+================================================
+                  Main Menu
+================================================
 1. Enter Customer Information
 2. Add Food Item
 3. Display Complete Order
@@ -329,36 +330,15 @@ Example of the CampusBite application:
 8. Update Quantity
 9. Display Order Total
 10. Display Order & Nutrition Summary
-11. Emerging Computing / Future Technology Information
+11. Emerging Computing / Future Technology
 0. Exit
-
-Enter selection: 1
-
-Enter Customer Information
-
-Customer Name: John Smith
-Phone Number: 1234567890
-
-Customer information saved successfully!
-
-Enter selection: 2
-
-Add New Food Item
-
-Food ID: 101
-Food Name: Chicken Sandwich
-Price: $8.99
-Calories: 450
-Quantity: 2
-
-Food item added successfully!
-
-Enter selection: 9
-
-Total Order Cost: $17.98
+================================================
+Enter selection: 0
+================================================
+    Thank you so much for using CAMPUSBITE!     
+             See you next time! Bye!     
+================================================
 ```
-
-*Note: This is illustrative sample output. Replace it with an actual screenshot or terminal output from your tested application before submission.*
 
 ---
 
@@ -410,7 +390,6 @@ CampusBite/
 │
 ├── Presentation/
     ├── CampusBite_Screenshot.png
-    └── CampusBite_Presentation.pptx
 
 ```
 
