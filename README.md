@@ -346,7 +346,7 @@ Enter selection: 0
 
 Add a screenshot of your running CampusBite application below.
 
-![CampusBite Application Screenshot](Presentation/CampusBite_Screenshot.png)
+![CampusBite Application Screenshot](/ScreenShots)
 
 ---
 
@@ -388,15 +388,15 @@ CampusBite/
 ├── UML/
 │   └── CampusBite_UML.png
 │
-├── Presentation/
+├── ScreenShots/
     ├── CampusBite_Screenshot.png
 
 ```
 
 ---
 
-## 18. What I Learned
-
-Through this project, I practiced applying object-oriented programming concepts to a practical application.
+## 18. Resource Links
+- LinkedIn: https://www.linkedin.com/feed/update/urn:li:share:7534799382085419008/
+- YouTube: https://youtu.be/-fcKcIC_W8A
 
 ---
